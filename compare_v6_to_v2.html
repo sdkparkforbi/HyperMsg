@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>논문 버전 비교 · v6 → Reviewed v2</title>
+<style>
+  :root{
+    --navy:#1f3a63; --navy2:#2e4c7e; --ink:#1c2530; --muted:#6b7785;
+    --line:#e3e8ef; --bg:#f5f7fb; --card:#ffffff;
+    --chg:#fff4d6; --chg-bd:#e0a800; --del:#fde2e1; --del-bd:#d64545;
+    --keep:#dff3e6; --keep-bd:#2f9e63;
+    --old:#f0f3f8; --new:#eef4ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:40px 20px; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto;}
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff; border-radius:18px; padding:34px 38px; margin-bottom:26px;
+    box-shadow:0 12px 30px rgba(31,58,99,.25);
+  }
+  header.hero h1{margin:0 0 6px; font-size:25px; letter-spacing:-.3px;}
+  header.hero p{margin:0; opacity:.9; font-size:14.5px;}
+  .meta{display:flex; gap:14px; flex-wrap:wrap; margin-top:18px;}
+  .meta .pill{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px; border-radius:999px; font-size:13px; backdrop-filter:blur(4px);
+  }
+  .legend{display:flex; gap:10px; flex-wrap:wrap; margin:0 4px 16px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600;
+    padding:6px 13px; border-radius:999px; border:1px solid;
+  }
+  .chip .dot{width:10px; height:10px; border-radius:50%;}
+  .chip.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .chip.changed .dot{background:var(--chg-bd);}
+  .chip.deleted{background:var(--del); border-color:var(--del-bd); color:#8a1f1f;}
+  .chip.deleted .dot{background:var(--del-bd);}
+  .chip.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .chip.kept .dot{background:var(--keep-bd);}
+
+  .card{
+    background:var(--card); border-radius:16px; overflow:hidden;
+    box-shadow:0 6px 22px rgba(28,37,48,.07); border:1px solid var(--line);
+  }
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  thead th{
+    background:linear-gradient(180deg,var(--navy2),var(--navy));
+    color:#fff; text-align:left; padding:15px 18px; font-weight:700;
+    position:sticky; top:0; font-size:14px; letter-spacing:.2px;
+  }
+  thead th:first-child{width:150px;}
+  thead th.old{background:#3a4f72;}
+  thead th.new{background:#1b3a73;}
+  tbody td{padding:14px 18px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody td.item{font-weight:700; color:var(--navy); white-space:nowrap;}
+  tbody td.old{background:var(--old); color:#4a5563;}
+  tbody td.new{background:var(--new); color:#16315e; font-weight:600;}
+  tbody tr:hover td{background:#eaf1ff;}
+  tbody tr:hover td.item{background:#dfe8fb;}
+
+  /* status accent bar on the left of each row */
+  tr[data-s="changed"] td.item{border-left:5px solid var(--chg-bd);}
+  tr[data-s="deleted"] td.item{border-left:5px solid var(--del-bd);}
+  tr[data-s="kept"]    td.item{border-left:5px solid var(--keep-bd);}
+
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px;
+    border-radius:6px; margin-top:8px; border:1px solid;
+  }
+  .tag.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .tag.deleted{background:var(--del); border-color:var(--del-bd); color:#8a1f1f;}
+  .tag.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .arrow{color:var(--muted); font-weight:700; margin:0 4px;}
+  .summary{
+    margin-top:26px; background:var(--card); border:1px solid var(--line);
+    border-left:5px solid var(--navy2); border-radius:12px; padding:20px 24px;
+    box-shadow:0 4px 16px rgba(28,37,48,.05);
+  }
+  .summary h2{margin:0 0 10px; font-size:17px; color:var(--navy);}
+  .summary p{margin:0; font-size:14.5px; color:#39424d;}
+  .summary b{color:var(--navy2);}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:24px;}
+  @media(max-width:680px){
+    thead th:first-child{width:auto;}
+    tbody td.item{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="index.html" style="display:inline-block;margin-bottom:16px;color:#2e4c7e;text-decoration:none;font-weight:600;font-size:14px;">← 목록으로</a>
+
+  <header class="hero">
+    <h1>논문 버전 비교 — 구버전 → 신버전</h1>
+    <p>실험 수치·데이터셋·결과는 100% 동일하며, 개념틀(Personality/Style → Mindprint)을 전면 리브랜딩한 대대적 개정입니다.</p>
+    <div class="meta">
+      <span class="pill">📄 구버전: paper_main_en_v6.docx (185 단락)</span>
+      <span class="pill">📝 신버전: MindPrint_CSP_Paper_Reviewed v2.docx (192 단락)</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span class="chip changed"><span class="dot"></span>변경 / 재구성</span>
+    <span class="chip deleted"><span class="dot"></span>삭제</span>
+    <span class="chip kept"><span class="dot"></span>유지 (동일)</span>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th class="old">구버전 (v6)</th>
+          <th class="new">신버전 (Reviewed v2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-s="changed">
+          <td class="item">제목</td>
+          <td class="old">Personality-Aware Generative Recommendation</td>
+          <td class="new">MIND-PRINT driven Recommendation: Contextual Narrative Framework… <span class="tag changed">리브랜딩</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">핵심 개념</td>
+          <td class="old">personality / communicative <i>style</i> (디지털 지문)</td>
+          <td class="new"><b>Mindprint</b> = "emotional fingerprint", 잠재 인지 서명을 정식 이론 구성물로 격상 <span class="tag changed">핵심 변화</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">핵심 지표</td>
+          <td class="old">SCS — Style Consistency Score</td>
+          <td class="new">MCS — Mindprint Consistency Score <span class="tag kept">정의·수치 동일, 명칭만 변경</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">기여 구조</td>
+          <td class="old">3가지 기여 (리뷰예측 proxy 중심, 서술형)</td>
+          <td class="new">Conceptual <span class="arrow">/</span> Methodological <span class="arrow">/</span> Metric 3축으로 명시적 재구성 <span class="tag changed">재구조화</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Abstract</td>
+          <td class="old">간결, 문제 제기 중심</td>
+          <td class="new">확장. SNS·블로그·쇼핑몰 리뷰 등 Mindprint 공간 구체화, 3가지 사용자 유형 예시를 초록으로 이동</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Keywords</td>
+          <td class="old">8개 (style consistency 등)</td>
+          <td class="new">14개로 확장 (Mindprint, emotional/digital fingerprint, cognitive voice inference 등)</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Related Work 소제목</td>
+          <td class="old">평이 ("2.1 Evolution of Recommender Systems")</td>
+          <td class="new">논지형 부제 부착 ("…Two Decades of Item-Centric Optimization", "Arrested at the Style Boundary" 등)</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">제안모델 명칭<br>(3.5.1)</td>
+          <td class="old">Proposed Model: <i>Personalized</i> Generation</td>
+          <td class="new">Proposed Model: <b>Mindprint–Conditioned</b> Generation</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Table 2·3<br>캡션·라벨</td>
+          <td class="old">"Review Quality" / "Proposed (Personalized)"</td>
+          <td class="new">"Content Accuracy" / "Proposed Model (Mindprint–Conditioned)", 베이스라인에 (No Context)/(Crowd-level)/(Proxy Mind Print) 부기</td>
+        </tr>
+        <tr data-s="deleted">
+          <td class="item">Figure 1</td>
+          <td class="old">있음 (2차원 평가 결과 막대그래프 + 캡션)</td>
+          <td class="new">삭제됨 <span class="tag deleted">제거</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Discussion 6.1</td>
+          <td class="old">Theoretical Implications</td>
+          <td class="new"><b>Redefining Personalization</b> 으로 재집필 (개인화의 재정의를 전면에)</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">저자명 표기</td>
+          <td class="old">Yu Seung Kim / Myung Jun Lee</td>
+          <td class="new"><b>You</b> Seung Kim / <b>Myeong</b> Jun Lee <span class="tag changed">철자 수정</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">본문 단락 수</td>
+          <td class="old">185</td>
+          <td class="new">192 (초록 분할 + 기여 항목화로 증가)</td>
+        </tr>
+        <tr data-s="kept">
+          <td class="item">수치·데이터셋·실험</td>
+          <td class="old">0.5013 / 0.5220 / 7.6–13.0% / 979명</td>
+          <td class="new">완전 동일 <span class="tag kept">변동 없음</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <h2>한 줄 요약</h2>
+    <p>실험은 그대로 둔 채, "style/personality"라는 일반적 프레임을 <b>"Mindprint"라는 독자적·기억에 남는 브랜드 개념</b>으로 통일하고, 기여를 <b>개념/방법/지표 3축</b>으로 재구조화했으며, <b>Figure 1을 제거</b>하고 표 라벨·소제목을 논지 중심으로 강화한 개정판입니다.</p>
+  </div>
+
+  <footer>생성일 2026-05-29 · 본문 텍스트 자동 추출 기반 비교</footer>
+
+</div>
+</body>
+</html>

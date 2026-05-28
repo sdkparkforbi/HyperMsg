@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>논문 버전 비교 · Reviewed v1 → v2</title>
+<style>
+  :root{
+    --navy:#1f3a63; --navy2:#2e4c7e; --ink:#1c2530; --muted:#6b7785;
+    --line:#e3e8ef; --bg:#f5f7fb; --card:#ffffff;
+    --chg:#fff4d6; --chg-bd:#e0a800; --del:#fde2e1; --del-bd:#d64545;
+    --keep:#dff3e6; --keep-bd:#2f9e63;
+    --old:#f0f3f8; --new:#eef4ff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:40px 20px; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto;}
+  .back{display:inline-block; margin-bottom:16px; color:var(--navy2);
+    text-decoration:none; font-size:14px; font-weight:600;}
+  .back:hover{text-decoration:underline;}
+  header.hero{
+    background:linear-gradient(135deg,#3a5a8a 0%,#5573a3 100%);
+    color:#fff; border-radius:18px; padding:34px 38px; margin-bottom:26px;
+    box-shadow:0 12px 30px rgba(31,58,99,.25);
+  }
+  header.hero h1{margin:0 0 6px; font-size:25px; letter-spacing:-.3px;}
+  header.hero p{margin:0; opacity:.9; font-size:14.5px;}
+  .meta{display:flex; gap:14px; flex-wrap:wrap; margin-top:18px;}
+  .meta .pill{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px; border-radius:999px; font-size:13px; backdrop-filter:blur(4px);
+  }
+  .legend{display:flex; gap:10px; flex-wrap:wrap; margin:0 4px 16px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600;
+    padding:6px 13px; border-radius:999px; border:1px solid;
+  }
+  .chip .dot{width:10px; height:10px; border-radius:50%;}
+  .chip.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .chip.changed .dot{background:var(--chg-bd);}
+  .chip.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .chip.kept .dot{background:var(--keep-bd);}
+
+  .card{
+    background:var(--card); border-radius:16px; overflow:hidden;
+    box-shadow:0 6px 22px rgba(28,37,48,.07); border:1px solid var(--line);
+  }
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  thead th{
+    background:linear-gradient(180deg,#5573a3,#3a5a8a);
+    color:#fff; text-align:left; padding:15px 18px; font-weight:700;
+    position:sticky; top:0; font-size:14px; letter-spacing:.2px;
+  }
+  thead th:first-child{width:150px;}
+  thead th.old{background:#48618a;}
+  thead th.new{background:#2f4f86;}
+  tbody td{padding:14px 18px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody td.item{font-weight:700; color:var(--navy); white-space:nowrap;}
+  tbody td.old{background:var(--old); color:#4a5563;}
+  tbody td.new{background:var(--new); color:#16315e; font-weight:600;}
+  tbody tr:hover td{background:#eaf1ff;}
+  tbody tr:hover td.item{background:#dfe8fb;}
+  tr[data-s="changed"] td.item{border-left:5px solid var(--chg-bd);}
+  tr[data-s="kept"]    td.item{border-left:5px solid var(--keep-bd);}
+
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px;
+    border-radius:6px; margin-top:8px; border:1px solid;
+  }
+  .tag.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .tag.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .summary{
+    margin-top:26px; background:var(--card); border:1px solid var(--line);
+    border-left:5px solid #5573a3; border-radius:12px; padding:20px 24px;
+    box-shadow:0 4px 16px rgba(28,37,48,.05);
+  }
+  .summary h2{margin:0 0 10px; font-size:17px; color:var(--navy);}
+  .summary p{margin:0; font-size:14.5px; color:#39424d;}
+  .summary b{color:var(--navy2);}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:24px;}
+  @media(max-width:680px){
+    thead th:first-child{width:auto;}
+    tbody td.item{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 목록으로</a>
+
+  <header class="hero">
+    <h1>논문 버전 비교 — Reviewed v1 → v2</h1>
+    <p>v1과 v2는 본문 단락 수가 동일(192개)하며, <b>5개 위치의 도입부 표현·프레이밍 다듬기</b>에 변경이 집중됩니다. 수치·표·참고문헌은 모두 동일합니다.</p>
+    <div class="meta">
+      <span class="pill">📄 v1: MindPrint_CSP_Paper_Reviewed v1.docx</span>
+      <span class="pill">📝 v2: MindPrint_CSP_Paper_Reviewed v2.docx</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span class="chip changed"><span class="dot"></span>변경 / 다듬기</span>
+    <span class="chip kept"><span class="dot"></span>유지 (동일)</span>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="old">v1</th><th class="new">v2</th></tr>
+      </thead>
+      <tbody>
+        <tr data-s="changed">
+          <td class="item">제목</td>
+          <td class="old">Introduction of MINDPRINT as an emotional fingerprint…with Mindprint Consistency Scoring Model (장황)</td>
+          <td class="new">MIND-PRINT driven Recommendation: Contextual Narrative Framework… <span class="tag changed">간결화</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Abstract 첫 문단</td>
+          <td class="old">"remarkable precision in predicting which item" 중심, 마지막 두 문장 포함</td>
+          <td class="new">"remarkable evolution" 으로 톤 변경, SNS·블로그·쇼핑몰 리뷰 공간 추가, 마지막 두 문장 삭제로 압축</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">지표 표기 오류</td>
+          <td class="old">"SCS improvements" (SCS/MCS 혼용 잔존)</td>
+          <td class="new">"MCS improvements" 로 통일 <span class="tag changed">오타 수정</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">서론 — 도메인 범위</td>
+          <td class="old">"navigate abundance" 까지만</td>
+          <td class="new">"from e-commerce to media and from healthcare to financial services" 추가</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">서론 — 인용·지표 보강</td>
+          <td class="old">matrix factorization / deep learning 출처 없음</td>
+          <td class="new">Koren et al.(2009), Zhang et al.(2019) 인용 + HR@K·NDCG@K 명시</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">서론 — 문제 정의</td>
+          <td class="old">"communicative blindspot is not incidental…" 등 수사적 문장</td>
+          <td class="new">"This gap…defines the problem the present study is designed to address" 로 직접화</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">기여 요약 단락</td>
+          <td class="old">핵심 발견 1~2문장만</td>
+          <td class="new">표준편차(0.1033) 근거·product identity 공정성·"stylistic fidelity" 새 평가 차원을 한 단락 추가</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">Related Work 2.5</td>
+          <td class="old">"Mind Print" 띄어쓰기 혼용</td>
+          <td class="new">"Mindprint" 로 용어 표기 통일</td>
+        </tr>
+        <tr data-s="kept">
+          <td class="item">수치·표·참고문헌</td>
+          <td class="old">0.5013 / 0.5220 / 7.6–13.0%</td>
+          <td class="new">완전 동일 <span class="tag kept">변동 없음</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <h2>한 줄 요약</h2>
+    <p>v2는 <b>새 실험이나 수치 변경 없이</b>, 제목을 간결화하고 도입부의 인용·논거를 보강하며 기여 요약을 확장하고 SCS/MCS 등 용어 표기 오류를 바로잡은 <b>편집·다듬기(editorial revision)</b> 버전입니다.</p>
+  </div>
+
+  <footer>생성일 2026-05-29 · 본문 텍스트 자동 추출 기반 비교</footer>
+
+</div>
+</body>
+</html>
