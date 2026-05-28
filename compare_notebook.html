@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실험 코드 버전 비교 · 구버전 → 신버전 (모델 업그레이드)</title>
+<meta name="description" content="experiment_with_product_identity.ipynb → _05.ipynb: GPT-4o-mini→GPT-5.4-mini, 임베딩 3-small→3-large, 중복 임베딩 호출 제거, 항목별 점수 export 추가">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HyperMsg">
+<meta property="og:title" content="실험 코드 버전 비교 · 구버전 → 신버전">
+<meta property="og:description" content="모델 업그레이드(GPT-5.4-mini·3-large), max_completion_tokens 전환, 중복 임베딩 호출 제거, review_export 신규 셀">
+<meta property="og:url" content="https://sdkparkforbi.github.io/HyperMsg/compare_notebook.html">
+<meta property="og:image" content="https://sdkparkforbi.github.io/HyperMsg/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실험 코드 버전 비교 · 구버전 → 신버전">
+<meta name="twitter:description" content="모델 업그레이드(GPT-5.4-mini·3-large), max_completion_tokens 전환, 중복 임베딩 호출 제거, review_export 신규 셀">
+<meta name="twitter:image" content="https://sdkparkforbi.github.io/HyperMsg/og-image.png">
+<style>
+  :root{
+    --navy:#1f3a63; --navy2:#2e4c7e; --ink:#1c2530; --muted:#6b7785;
+    --line:#e3e8ef; --bg:#f5f7fb; --card:#ffffff;
+    --chg:#fff4d6; --chg-bd:#e0a800; --del:#fde2e1; --del-bd:#d64545;
+    --keep:#dff3e6; --keep-bd:#2f9e63;
+    --add:#e4f0ff; --add-bd:#2f6fe0;
+    --old:#f0f3f8; --new:#eef7f4;
+    --mono:"SFMono-Regular","Consolas","Liberation Mono","Menlo",monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:40px 20px; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto;}
+  .back{display:inline-block; margin-bottom:16px; color:var(--navy2);
+    text-decoration:none; font-size:14px; font-weight:600;}
+  .back:hover{text-decoration:underline;}
+  header.hero{
+    background:linear-gradient(135deg,#13564d 0%,#1f7d6b 100%);
+    color:#fff; border-radius:18px; padding:34px 38px; margin-bottom:26px;
+    box-shadow:0 12px 30px rgba(19,86,77,.28);
+  }
+  header.hero h1{margin:0 0 6px; font-size:25px; letter-spacing:-.3px;}
+  header.hero p{margin:0; opacity:.92; font-size:14.5px;}
+  .meta{display:flex; gap:14px; flex-wrap:wrap; margin-top:18px;}
+  .meta .pill{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px; border-radius:999px; font-size:13px; backdrop-filter:blur(4px);
+    font-family:var(--mono);
+  }
+  .legend{display:flex; gap:10px; flex-wrap:wrap; margin:0 4px 16px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600;
+    padding:6px 13px; border-radius:999px; border:1px solid;
+  }
+  .chip .dot{width:10px; height:10px; border-radius:50%;}
+  .chip.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .chip.changed .dot{background:var(--chg-bd);}
+  .chip.added{background:var(--add); border-color:var(--add-bd); color:#1b478f;}
+  .chip.added .dot{background:var(--add-bd);}
+  .chip.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .chip.kept .dot{background:var(--keep-bd);}
+
+  .card{
+    background:var(--card); border-radius:16px; overflow:hidden;
+    box-shadow:0 6px 22px rgba(28,37,48,.07); border:1px solid var(--line);
+  }
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  thead th{
+    background:linear-gradient(180deg,#1f7d6b,#13564d);
+    color:#fff; text-align:left; padding:15px 18px; font-weight:700;
+    position:sticky; top:0; font-size:14px; letter-spacing:.2px;
+  }
+  thead th:first-child{width:170px;}
+  thead th.old{background:#3b5d57;}
+  thead th.new{background:#155f51;}
+  tbody td{padding:14px 18px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody td.item{font-weight:700; color:var(--navy); white-space:nowrap;}
+  tbody td.old{background:var(--old); color:#4a5563;}
+  tbody td.new{background:var(--new); color:#13463a; font-weight:600;}
+  tbody tr:hover td{background:#ecf6f3;}
+  tbody tr:hover td.item{background:#dcefe7;}
+  tr[data-s="changed"] td.item{border-left:5px solid var(--chg-bd);}
+  tr[data-s="added"]   td.item{border-left:5px solid var(--add-bd);}
+  tr[data-s="kept"]    td.item{border-left:5px solid var(--keep-bd);}
+  code{font-family:var(--mono); font-size:12.8px; background:rgba(19,86,77,.08);
+    padding:1px 5px; border-radius:5px; color:#0f4a40;}
+  td.new code{background:rgba(19,86,77,.12);}
+
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px;
+    border-radius:6px; margin-top:8px; border:1px solid;
+  }
+  .tag.changed{background:var(--chg); border-color:var(--chg-bd); color:#7a5a00;}
+  .tag.added{background:var(--add); border-color:var(--add-bd); color:#1b478f;}
+  .tag.kept{background:var(--keep); border-color:var(--keep-bd); color:#1c6b41;}
+  .summary{
+    margin-top:26px; background:var(--card); border:1px solid var(--line);
+    border-left:5px solid #1f7d6b; border-radius:12px; padding:20px 24px;
+    box-shadow:0 4px 16px rgba(28,37,48,.05);
+  }
+  .summary h2{margin:0 0 10px; font-size:17px; color:#13564d;}
+  .summary p{margin:0; font-size:14.5px; color:#39424d;}
+  .summary b{color:#155f51;}
+  .note{margin-top:14px; font-size:12.5px; color:var(--muted);}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:24px;}
+  @media(max-width:680px){
+    thead th:first-child{width:auto;}
+    tbody td.item{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 목록으로</a>
+
+  <header class="hero">
+    <h1>실험 코드 버전 비교 — 구버전 → 신버전</h1>
+    <p>두 노트북은 전체 구조(9개 섹션)가 동일합니다. 변경은 <b>모델 업그레이드</b>와 그에 따른 <b>API 규격 반영</b>, 그리고 <b>중복 임베딩 호출 제거·항목별 점수 export</b>에 집중됩니다.</p>
+    <div class="meta">
+      <span class="pill">📄 구버전: experiment_with_product_identity.ipynb (23셀)</span>
+      <span class="pill">📝 신버전: experiment_with_product_identity_05.ipynb (25셀)</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span class="chip changed"><span class="dot"></span>변경 / 교체</span>
+    <span class="chip added"><span class="dot"></span>추가 / 신규</span>
+    <span class="chip kept"><span class="dot"></span>유지 (동일)</span>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>항목</th><th class="old">구버전</th><th class="new">신버전 (_05)</th></tr>
+      </thead>
+      <tbody>
+        <tr data-s="changed">
+          <td class="item">생성 모델</td>
+          <td class="old"><code>gpt-4o-mini</code></td>
+          <td class="new"><code>gpt-5.4-mini</code> <span class="tag changed">모델 교체</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">임베딩 모델</td>
+          <td class="old"><code>text-embedding-3-small</code> (1536차원)</td>
+          <td class="new"><code>text-embedding-3-large</code> (3072차원) <span class="tag changed">모델 교체</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">임베딩 차원<br>(fallback 벡터)</td>
+          <td class="old"><code>np.zeros(1536)</code></td>
+          <td class="new"><code>np.zeros(3072)</code> — 새 임베딩 차원에 맞춤</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">API 토큰 파라미터</td>
+          <td class="old"><code>max_tokens</code> (CONFIG + 5개 호출부)</td>
+          <td class="new"><code>max_completion_tokens</code> 로 전면 교체 <span class="tag changed">신모델 API 규격</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">평가 함수<br>(Section 8)</td>
+          <td class="old">cosine <code>mean</code> · <code>std</code> 만 반환</td>
+          <td class="new"><code>cosine_median</code> + 항목별 <code>scores</code> 키를 함께 저장 (이후 재사용 목적)</td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">중복 임베딩 호출<br>(Cell 22)</td>
+          <td class="old"><code>evaluate_review_quality_with_scores()</code> 가 임베딩 API를 전부 다시 호출해 결과를 덮어씀</td>
+          <td class="new">제거됨 — Section 8이 처음부터 scores를 반환하므로 불필요. <b>임베딩 API 호출 약 979 × 5회 절감</b> <span class="tag changed">효율화</span></td>
+        </tr>
+        <tr data-s="added">
+          <td class="item">결과 export<br>(Cell 23)</td>
+          <td class="old">없음</td>
+          <td class="new"><b>신규</b>: 저장된 scores를 재사용해 항목별 예측문·코사인 점수(제안 + 베이스라인 3종)를 JSON으로 export <span class="tag added">신규 · API 재호출 없음</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">산출물 파일명</td>
+          <td class="old"><code>results_plot.png</code> · <code>results_full.json</code></td>
+          <td class="new"><code>results_plot_gpt5o_large.png</code> · <code>results_full_gpt5o_large.json</code> · <code>review_export_gpt5o_large.json</code> <span class="tag changed">구버전 결과와 분리</span></td>
+        </tr>
+        <tr data-s="changed">
+          <td class="item">문서·주석 표기</td>
+          <td class="old">표/다이어그램에 구 모델명, 좁은 박스</td>
+          <td class="new">모델명·평가 다이어그램 폭 갱신 <span class="tag changed">표기 정리</span></td>
+        </tr>
+        <tr data-s="kept">
+          <td class="item">실험 골격</td>
+          <td class="old">데이터셋(Amazon Beauty 2023) · Leave-One-Out 분할 · 리뷰 생성 로직 · 2차원 평가(Review Quality / Style Consistency) · 상품 정체 사전추출</td>
+          <td class="new">완전 동일 <span class="tag kept">변동 없음</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <h2>한 줄 요약</h2>
+    <p>신버전(_05)은 실험 골격·데이터셋·평가 방식을 그대로 둔 채 <b>생성·임베딩 모델을 상위 모델(GPT-5.4-mini · text-embedding-3-large)로 교체</b>하고, 신모델 API 규격(<code>max_completion_tokens</code>)을 반영했으며, <b>중복 임베딩 호출을 제거</b>(약 979×5회 절감)하고 <b>항목별 점수 export 셀을 추가</b>한 버전입니다.</p>
+    <p class="note">※ 본 비교는 코드·설정 변경 사항만을 정리한 것으로, 실험 결과 수치는 포함하지 않습니다. 노트북에 하드코딩된 API 키는 본 자료에서 제외(마스킹)되었습니다.</p>
+  </div>
+
+  <footer>생성일 2026-05-29 · 노트북 셀 자동 추출·비교 기반</footer>
+
+</div>
+</body>
+</html>
