@@ -1,6 +1,10 @@
 # HyperMsg — MindPrint 논문 버전 비교
 
+![MindPrint 논문 버전 비교](og-image.png)
+
 Mindprint–Driven Recommendation 원고의 버전별 변경 사항을 비교한 팀 공유용 자료입니다.
+
+**🔗 라이브: https://sdkparkforbi.github.io/HyperMsg/**
 
 ## 페이지
 
